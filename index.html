@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Function Cart - Powered by Mitras</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&family=Noto+Sans+Tamil:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --saffron: #FF6B00;
+    --gold: #D4A017;
+    --dark: #1a0a00;
+    --cream: #FFFDF9;
+  }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--dark);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Animated background */
+  .bg {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(ellipse at 20% 20%, #FF6B0022 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 80%, #D4A01722 0%, transparent 60%),
+                radial-gradient(ellipse at 50% 50%, #1a0a00 0%, #0d0500 100%);
+    z-index: 0;
+  }
+
+  /* Floating particles */
+  .particles {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--gold);
+    opacity: 0;
+    animation: float linear infinite;
+  }
+
+  @keyframes float {
+    0% { transform: translateY(100vh) scale(0); opacity: 0; }
+    10% { opacity: 0.6; }
+    90% { opacity: 0.3; }
+    100% { transform: translateY(-20px) scale(1.5); opacity: 0; }
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+  }
+
+  /* Logo area */
+  .logo-wrap {
+    text-align: center;
+    margin-bottom: 32px;
+    animation: fadeDown 0.8s ease both;
+  }
+
+  .diya-icon {
+    font-size: 72px;
+    display: block;
+    animation: flamePulse 2s ease-in-out infinite;
+    filter: drop-shadow(0 0 20px #FF6B0099);
+  }
+
+  @keyframes flamePulse {
+    0%, 100% { transform: scale(1); filter: drop-shadow(0 0 20px #FF6B0099); }
+    50% { transform: scale(1.08); filter: drop-shadow(0 0 35px #FF6B00cc); }
+  }
+
+  .app-name {
+    font-size: 42px;
+    font-weight: 900;
+    background: linear-gradient(135deg, #FF6B00, #FFD700, #FF6B00);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmer 3s linear infinite, fadeDown 0.8s 0.2s ease both;
+    animation-fill-mode: both;
+    letter-spacing: -1px;
+    line-height: 1;
+  }
+
+  @keyframes shimmer {
+    0% { background-position: 0% center; }
+    100% { background-position: 200% center; }
+  }
+
+  .tamil-name {
+    font-family: 'Noto Sans Tamil', sans-serif;
+    font-size: 18px;
+    color: rgba(255,255,255,0.6);
+    margin-top: 4px;
+    animation: fadeDown 0.8s 0.3s ease both;
+  }
+
+  .tagline {
+    font-size: 13px;
+    color: var(--gold);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-top: 8px;
+    animation: fadeDown 0.8s 0.4s ease both;
+  }
+
+  /* Main card */
+  .card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,107,0,0.2);
+    border-radius: 28px;
+    padding: 40px 32px;
+    width: 100%;
+    max-width: 420px;
+    backdrop-filter: blur(20px);
+    animation: fadeUp 0.8s 0.5s ease both;
+  }
+
+  .choose-text {
+    text-align: center;
+    color: rgba(255,255,255,0.9);
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .choose-sub {
+    text-align: center;
+    font-family: 'Noto Sans Tamil', sans-serif;
+    color: rgba(255,255,255,0.4);
+    font-size: 14px;
+    margin-bottom: 32px;
+  }
+
+  /* Option buttons */
+  .option {
+    display: block;
+    width: 100%;
+    padding: 20px 24px;
+    border-radius: 18px;
+    text-decoration: none;
+    margin-bottom: 16px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+    border: none;
+  }
+
+  .option:active { transform: scale(0.97); }
+
+  .option-app {
+    background: linear-gradient(135deg, #FF6B00, #FF4500);
+    box-shadow: 0 8px 32px rgba(255,107,0,0.35);
+  }
+
+  .option-app:hover {
+    box-shadow: 0 12px 40px rgba(255,107,0,0.5);
+    transform: translateY(-2px);
+  }
+
+  .option-web {
+    background: rgba(255,255,255,0.06);
+    border: 1.5px solid rgba(212,160,23,0.4) !important;
+  }
+
+  .option-web:hover {
+    background: rgba(212,160,23,0.1);
+    transform: translateY(-2px);
+  }
+
+  .option-shine {
+    position: absolute;
+    top: 0; left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+    animation: shine 3s ease infinite;
+  }
+
+  @keyframes shine {
+    0% { left: -100%; }
+    50%, 100% { left: 150%; }
+  }
+
+  .option-content {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .option-icon {
+    font-size: 36px;
+    flex-shrink: 0;
+  }
+
+  .option-text { flex: 1; }
+
+  .option-title {
+    font-size: 18px;
+    font-weight: 800;
+    color: white;
+    display: block;
+    line-height: 1.2;
+  }
+
+  .option-title-tamil {
+    font-family: 'Noto Sans Tamil', sans-serif;
+    font-size: 13px;
+    color: rgba(255,255,255,0.7);
+    display: block;
+    margin-top: 2px;
+  }
+
+  .option-desc {
+    font-size: 12px;
+    color: rgba(255,255,255,0.6);
+    display: block;
+    margin-top: 4px;
+  }
+
+  .option-arrow {
+    font-size: 20px;
+    color: rgba(255,255,255,0.6);
+    flex-shrink: 0;
+  }
+
+  /* Divider */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 8px 0 16px;
+    color: rgba(255,255,255,0.2);
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(255,255,255,0.08);
+  }
+
+  /* Features strip */
+  .features {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin-top: 28px;
+    animation: fadeUp 0.8s 0.8s ease both;
+  }
+
+  .feature {
+    text-align: center;
+    color: rgba(255,255,255,0.5);
+    font-size: 11px;
+  }
+
+  .feature-icon { font-size: 20px; display: block; margin-bottom: 4px; }
+
+  /* Bottom contact */
+  .contact {
+    text-align: center;
+    margin-top: 28px;
+    color: rgba(255,255,255,0.3);
+    font-size: 12px;
+    animation: fadeUp 0.8s 1s ease both;
+  }
+
+  .contact a {
+    color: var(--gold);
+    text-decoration: none;
+  }
+
+  /* Animations */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Decorative top border */
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 10%; right: 10%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #FF6B00, #FFD700, #FF6B00, transparent);
+    border-radius: 2px;
+  }
+
+  .card { position: relative; }
+
+  /* Badge */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(212,160,23,0.15);
+    border: 1px solid rgba(212,160,23,0.3);
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 11px;
+    color: var(--gold);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    animation: fadeDown 0.8s 0.1s ease both;
+  }
+
+  .badge-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: #4CAF50;
+    animation: blink 1.5s ease infinite;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg"></div>
+
+<!-- Floating particles -->
+<div class="particles" id="particles"></div>
+
+<div class="container">
+
+  <div class="logo-wrap">
+    <span class="diya-icon">🪔</span>
+    <h1 class="app-name">Function Cart</h1>
+    <p class="tamil-name">பங்க்ஷன் கார்ட்</p>
+    <p class="tagline">Powered by Mitras</p>
+  </div>
+
+  <div class="badge">
+    <span class="badge-dot"></span>
+    Now Live in Kelamangalam
+  </div>
+
+  <div class="card">
+    <p class="choose-text">How do you want to continue?</p>
+    <p class="choose-sub">எப்படி தொடர விரும்புகிறீர்கள்?</p>
+
+    <!-- App Download Option -->
+    <a href="YOUR_APK_LINK_HERE" class="option option-app" id="appBtn">
+      <div class="option-shine"></div>
+      <div class="option-content">
+        <span class="option-icon">📱</span>
+        <div class="option-text">
+          <span class="option-title">Download App</span>
+          <span class="option-title-tamil">ஆப் டவுன்லோட் செய்யுங்கள்</span>
+          <span class="option-desc">Install on your phone · Best experience</span>
+        </div>
+        <span class="option-arrow">→</span>
+      </div>
+    </a>
+
+    <div class="divider">or</div>
+
+    <!-- Website Option -->
+    <a href="https://puja-joy-connect.lovable.app" class="option option-web" target="_blank">
+      <div class="option-content">
+        <span class="option-icon">🌐</span>
+        <div class="option-text">
+          <span class="option-title" style="color:rgba(255,255,255,0.9)">Open Website</span>
+          <span class="option-title-tamil">வெப்சைட் திறக்கவும்</span>
+          <span class="option-desc" style="color:rgba(255,255,255,0.4)">Use in browser · No download needed</span>
+        </div>
+        <span class="option-arrow" style="color:var(--gold)">→</span>
+      </div>
+    </a>
+
+  </div>
+
+  <!-- Features -->
+  <div class="features">
+    <div class="feature">
+      <span class="feature-icon">🧘</span>
+      Book Pandits
+    </div>
+    <div class="feature">
+      <span class="feature-icon">📦</span>
+      Puja Items
+    </div>
+    <div class="feature">
+      <span class="feature-icon">🚚</span>
+      Home Delivery
+    </div>
+    <div class="feature">
+      <span class="feature-icon">🎫</span>
+      Use Code
+    </div>
+  </div>
+
+  <!-- Contact -->
+  <div class="contact">
+    Need help? Call us: <a href="tel:7200410143">7200410143</a>
+    <br>
+    <span style="font-family:'Noto Sans Tamil',sans-serif">
+      உதவிக்கு: 7200410143
+    </span>
+  </div>
+
+</div>
+
+<script>
+  // Create floating particles
+  const container = document.getElementById('particles');
+  for (let i = 0; i < 20; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.animationDuration = (8 + Math.random() * 12) + 's';
+    p.style.animationDelay = (Math.random() * 10) + 's';
+    p.style.width = p.style.height = (2 + Math.random() * 4) + 'px';
+    container.appendChild(p);
+  }
+
+  // App button - replace with real APK link
+  document.getElementById('appBtn').addEventListener('click', function(e) {
+    // Replace YOUR_APK_LINK_HERE with actual APK download link
+    if (this.href === 'YOUR_APK_LINK_HERE' || this.href.includes('YOUR_APK')) {
+      e.preventDefault();
+      alert('APK coming soon! Please use the website for now.');
+    }
+  });
+</script>
+
+</body>
+</html>
